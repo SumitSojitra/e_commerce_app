@@ -1,0 +1,50 @@
+Image Cropper SafeArea + Transparent Status Bar Fix (Flutter + Android)
+📦 Purpose
+Ensure the ImageCropper screen:
+✅ Respects SafeArea (no overlap with notch/status bar)
+
+
+✅ Displays transparent status bar
+
+
+✅ Looks consistent with Flutter's default UI
+
+📝 Required Changes in Flutter Android Project
+1. Create a Custom Theme for UCropActivity
+Create file:
+ 📄 android/app/src/main/res/values/themes_cropper.xml
+Paste the following:
+<resources>
+    <style name="CustomCropperTheme" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowFullscreen">false</item>
+        <item name="android:windowTranslucentStatus">true</item>
+        <item name="android:fitsSystemWindows">true</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+    </style>
+</resources>
+✅ This theme ensures proper padding + a transparent status bar.
+
+2. Update AndroidManifest.xml
+Open:
+ 📄 android/app/src/main/AndroidManifest.xml
+Inside the <application> tag, add the following (or replace the existing duplicate):
+<activity
+    android:name="com.yalantis.ucrop.UCropActivity"
+    android:theme="@style/CustomCropperTheme" />
+❗ Make sure you only declare UCropActivity once. Remove any duplicate declarations.
+
+3. Rebuild the Project
+After making the above changes:
+flutter clean
+flutter pub get
+flutter run
+You’ve successfully fixed Image Cropper to work perfectly with:
+SafeArea
+
+
+Transparent status bar
+
+
+Android 12–14 support
